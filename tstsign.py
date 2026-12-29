@@ -1,23 +1,4 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-塔斯汀小程序每日签到脚本
-适配抓包：mmbiz.qpic.cn_2026_12_17_16_42_48.har
-小程序版本：3.97.0 / 页面构建：570
-
-本次接口变化：
-1. 会员信息改为 POST /api/minic/shop/intelligence/member/getMemberDetail/signAndPoint
-   返回 result.memberInfo；其中 phone / phoneEncrypted 已是加密字符串，
-   签到时必须原样作为 memberPhone 提交，不能提交明文手机号。
-2. 签到接口改为 POST /api/sign/member/signV2/sign。
-3. 签到活动 ID 不再按月死算：优先从 Banner 的 SIGN 条目解析，
-   失败时再按校正后的公式估算，并在附近扫描确认。
-4. 仅执行签到，不调用任何积分抽奖接口（/api/market/draw/*）。
-   Banner 中 jumpCode=DRAW 的抽奖入口会被明确忽略。
-"""
-
 from __future__ import annotations
-
 import argparse
 import json
 import os
@@ -27,7 +8,6 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Optional
-
 import requests
 
 API_HOST = "https://sss-web.tastientech.com"
